@@ -1,32 +1,122 @@
 <mvc:View
-  controllerName="opportunityform.opportunityFront.controller.opportunityPage"
-  xmlns:mvc="sap.ui.core.mvc"
-  xmlns="sap.m"
-  xmlns:form="sap.ui.layout.form">
+    controllerName="opportunityform.opportunityFront.controller.opportunityPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
 
-  <Page id="page" title="Cadastro de Oportunidade">
-    
-    <content>
-      <form:SimpleForm
-    id="formOportunidade"
-    editable="true"
-    layout="ResponsiveGridLayout"
-    title="Dados da Oportunidade">
+    <Page id="page" title="Cadastro de Oportunidade">
+        <content>
+            <VBox id="mainVBox" class="sapUiSmallMargin">
 
-    <Label id="lblNome" text="Nome" />
-    <Input id="inpNome" value="{nome}" />
+                <form:SimpleForm
+                    id="formEmpresa"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    title="Empresa">
 
-    <Label id="lblDescricao" text="Descrição" />
-    <Input id="inpDescricao" value="{descricao}" />
+                    <Label id="lblAccountName" text="Nome" />
+                    <Input id="inpAccountName" value="{form>/account/name}" />
 
-    <Label id="lblValor" text="Valor" />
-    <Input id="inpValor" value="{valor}" type="Number" />
+                    <Label id="lblIndustry" text="Indústria" />
+                    <Input id="inpIndustry" value="{form>/account/industry}" />
 
-    <Label id="lblData" text="Data" />
-    <DatePicker id="dpData" value="{data}" />
+                    <Label id="lblWebsite" text="Website" />
+                    <Input id="inpWebsite" value="{form>/account/website}" />
+                </form:SimpleForm>
 
-</form:SimpleForm>
-    </content>
+                <form:SimpleForm
+                    id="formCliente"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    title="Cliente">
 
-  </Page>
+                    <Label id="lblFirstName" text="Nome" />
+                    <Input id="inpFirstName" value="{form>/contact/firstName}" />
+
+                    <Label id="lblLastName" text="Sobrenome" />
+                    <Input id="inpLastName" value="{form>/contact/lastName}" />
+
+                    <Label id="lblEmail" text="Email" />
+                    <Input id="inpEmail" value="{form>/contact/email}" />
+
+                    <Label id="lblPhone" text="Telefone" />
+                    <Input id="inpPhone" value="{form>/contact/phone}" />
+                </form:SimpleForm>
+
+                <form:SimpleForm
+                    id="formProposta"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    title="Proposta">
+
+                    <Label id="lblOppName" text="Nome da Oportunidade" />
+                    <Input id="inpOppName" value="{form>/opportunity/name}" />
+
+                    <Label id="lblValue" text="Valor" />
+                    <Input id="inpValue" value="{form>/opportunity/value}" type="Number" />
+
+                    <Label id="lblCurrency" text="Moeda" />
+                    <Input id="inpCurrency" value="{form>/opportunity/currency}" />
+
+                    <Label id="lblStage" text="Estágio" />
+                    <Select id="selStage" selectedKey="{form>/opportunity/stage}" change="onStageChange">
+                        <items>
+                            <core:Item id="prospectingId" key="Prospecting" text="Prospecting" />
+                            <core:Item id="qualificationId" key="Qualification" text="Qualification" />
+                            <core:Item id="proposalId" key="Proposal" text="Proposal" />
+                            <core:Item id="negotiationId" key="Negotiation" text="Negotiation" />
+                            <core:Item id="closedWonId" key="ClosedWon" text="Closed Won" />
+                            <core:Item id="closedLostId" key="ClosedLost" text="Closed Lost" />
+                        </items>
+                    </Select>
+
+                    <Label id="lblProbability" text="Probabilidade (%)" />
+                    <Input id="inpProbability" value="{form>/opportunity/probability}" editable="false" />
+
+                    <Label id="lblCloseDate" text="Data de Fechamento" />
+                    <DatePicker id="dpCloseDate" value="{form>/opportunity/closeDate}" valueFormat="yyyy-MM-dd" displayFormat="MMM d, y" />
+
+                    <Label id="lblNotes" text="Observações" />
+                    <TextArea id="txtNotes" value="{form>/opportunity/notes}" rows="4" />
+                </form:SimpleForm>
+
+                <form:SimpleForm
+                    id="formAtividade"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    title="Atividade">
+
+                    <Label id="lblActivityType" text="Tipo" />
+                    <Select id="selActivityType" selectedKey="{form>/activity/type}">
+                        <items>
+                            <core:Item id="callId" key="Call" text="Call" />
+                            <core:Item id="emailId" key="Email" text="Email" />
+                            <core:Item id="meetingId" key="Meeting" text="Meeting" />
+                        </items>
+                    </Select>
+
+                    <Label id="lblSubject" text="Assunto" />
+                    <Input id="inpSubject" value="{form>/activity/subject}" />
+
+                    <Label id="lblActivityDescription" text="Descrição" />
+                    <TextArea id="txtDescription" value="{form>/activity/description}" rows="4" />
+
+                    <Label id="lblDueDate" text="Data/Hora" />
+                    <DateTimePicker id="dtpDueDate" value="{form>/activity/dueDate}" valueFormat="yyyy-MM-dd'T'HH:mm:ss" displayFormat="MMM d, y, HH:mm:ss"/>
+
+                    <Label id="lblDone" text="Concluído" />
+                    <CheckBox id="chkDone" selected="{form>/activity/done}" />
+                </form:SimpleForm>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar id="footerToolbar">
+                <ToolbarSpacer id="toolbarSpacer" />
+                <Button id="btnSalvar" text="Salvar" type="Emphasized" press="onSave" />
+            </Toolbar>
+        </footer>
+    </Page>
 </mvc:View>
